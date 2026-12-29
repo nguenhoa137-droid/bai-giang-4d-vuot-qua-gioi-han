@@ -1262,6 +1262,36 @@
     "audio_female": "../05_Thuyet_Minh_Audio/slide_14_nu.mp3",
     "video": "../04_Video_Flow_16_9/slide_14.mp4",
     "presenterNotes": "Trang 14/14: 🏆 Bàn Cờ Canvas 4D: Vẽ Hành Trình Vượt Giới Hạn & Lan Tỏa Lòng Biết Ơn Của Riêng Bạn — BS. Nguyễn Thị Hoa chia sẻ hành trình Vượt Qua Giới Hạn Bản Thân 21KM Hải Phòng 27/12/2026 và tri ân Thầy Tuấn Tử Tế Từ Tâm.",
+    "canvasColumns": [
+      {
+        "title": "🩺 1. Rèn Thân & Sức Bền",
+        "items": [
+          "Đi bộ nhanh / chạy bộ 30–40 phút mỗi sáng giữ nhịp tim vùng hiếu khí",
+          "Khởi động kỹ khớp gối, hít thở sâu và uống đủ nước trước khi vận động"
+        ]
+      },
+      {
+        "title": "🙏 2. Tâm Biết Ơn & Tử Tế",
+        "items": [
+          "Gửi lời tri ân Thầy Tuấn Tử Tế Từ Tâm và đồng đội KTCS x AI",
+          "Viết 3 điều biết ơn cơ thể, gia đình và cuộc đời mỗi sáng thức dậy"
+        ]
+      },
+      {
+        "title": "🌉 3. Vượt Giới Hạn Bản Thân",
+        "items": [
+          "Đăng ký một mục tiêu cụ thể (5KM / 10KM / 21KM) để tạo kỷ luật hành động",
+          "Chia nhỏ con dốc thử thách thành từng bước đều, giữ nụ cười trên môi"
+        ]
+      },
+      {
+        "title": "🤖 4. Làm Chủ AI & Phụng Sự",
+        "items": [
+          "Ứng dụng kho mã nguồn mở kc2027.life & bài giảng 4D vào chia sẻ cộng đồng",
+          "Mỗi tuần đóng gói 1 bài chia sẻ Năng Lượng Sống Khỏe lan tỏa giá trị"
+        ]
+      }
+    ],
     "is_canvas_slide": true
   }
 ]
