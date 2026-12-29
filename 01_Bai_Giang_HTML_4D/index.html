@@ -50,8 +50,18 @@
     }
     #liveCinemaDubBar.open{
       display:flex !important;
+      flex-direction:column !important;
+      height:auto !important;
+      max-height:34vh !important;
+      bottom:calc(var(--bottomdock-h, 64px) + 8px) !important;
+      overflow-y:auto !important;
       border-top:2px solid #f5c451 !important;
-      box-shadow:0 -8px 28px rgba(0,0,0,0.55) !important;
+      box-shadow:0 -8px 28px rgba(0,0,0,0.65) !important;
+    }
+    #liveCinemaDubBar .karaoke-text-line{
+      display:block !important;
+      min-height:2.2em !important;
+      padding:6px 4px 2px !important;
     }
   </style>
 </head>
@@ -202,7 +212,7 @@
   </main>
 
   <!-- LIVE KARAOKE SUBTITLE BAR -->
-  <div id="liveCinemaDubBar" class="open">
+  <div id="liveCinemaDubBar">
     <div class="karaoke-controls-row">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         <span style="color:#fde047;font-weight:900;">🎙️ PHỤ ĐỀ THUYẾT MINH TRỰC TIẾP</span>
@@ -634,7 +644,6 @@
           };
         }
         mountCinemaSubtitleBox();
-        if (typeof toggleKaraokeBar === 'function') toggleKaraokeBar(true);
       } catch (e) { console.warn('Subtitle enhance warn:', e); }
     }, 350);
   };
