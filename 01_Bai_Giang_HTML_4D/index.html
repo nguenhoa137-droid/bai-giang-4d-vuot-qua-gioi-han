@@ -8,7 +8,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./ktcs_engine.css?v=v10_menupad" />
-  <style>#canvasWorkspace{min-height:auto !important;height:auto !important;overflow:visible !important;} #canvasColumnsHost{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:180px;} .right-content-box{overflow-y:auto !important;}</style>
+  <style>
+    #canvasWorkspace{min-height:auto !important;height:auto !important;overflow:visible !important;}
+    #canvasColumnsHost{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:180px;}
+    .right-content-box{overflow-y:auto !important;}
+    .ktcs-cinema-sub-box{
+      margin-top:8px;padding:10px 14px;border-radius:14px;
+      background:linear-gradient(135deg,rgba(8,18,40,0.94),rgba(15,31,64,0.92));
+      border:1.5px solid rgba(245,196,81,0.75);
+      box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    }
+    .ktcs-cinema-sub-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;
+    }
+    .ktcs-cinema-sub-badge{
+      font-size:0.78rem;font-weight:900;letter-spacing:0.03em;color:#fde047;
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .ktcs-cinema-sub-text{
+      font-size:1.05rem;line-height:1.55;color:#f8fafc;font-weight:600;
+      text-shadow:0 1px 3px rgba(0,0,0,0.65);
+      max-height:105px;overflow-y:auto;padding-right:4px;
+    }
+    .ktcs-cinema-sub-text .karaoke-active{
+      color:#fde047;background:rgba(245,196,81,0.22);border-radius:6px;padding:0 5px;font-weight:900;
+    }
+    .ktcs-cinema-sub-text .karaoke-past{color:#94a3b8;}
+    .ktcs-cinema-sub-text .karaoke-rest{color:#f8fafc;}
+    .btn-narration-hero{
+      background:linear-gradient(135deg,#059669,#10b981) !important;
+      color:#fff !important;border:1px solid #6ee7b7 !important;font-weight:800 !important;
+      box-shadow:0 0 14px rgba(16,185,129,0.45);
+    }
+    .btn-narration-hero.active{
+      background:linear-gradient(135deg,#d97706,#f59e0b) !important;
+      border-color:#fde047 !important;
+    }
+    .btn-readall-hero{
+      background:linear-gradient(135deg,#0284c7,#38bdf8) !important;
+      color:#041226 !important;border:1px solid #bae6fd !important;font-weight:800 !important;
+    }
+    #liveCinemaDubBar.open{
+      display:flex !important;
+      border-top:2px solid #f5c451 !important;
+      box-shadow:0 -8px 28px rgba(0,0,0,0.55) !important;
+    }
+  </style>
 </head>
 <body class="style-cinema">
 
@@ -157,10 +202,13 @@
   </main>
 
   <!-- LIVE KARAOKE SUBTITLE BAR -->
-  <div id="liveCinemaDubBar">
+  <div id="liveCinemaDubBar" class="open">
     <div class="karaoke-controls-row">
-      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         <span style="color:#fde047;font-weight:900;">🎙️ PHỤ ĐỀ THUYẾT MINH TRỰC TIẾP</span>
+        <button type="button" class="pill-btn btn-narration-hero" id="btnKaraokePlay" onclick="toggleNarrationCurrent()">▶ Nghe Thuyết Minh</button>
+        <button type="button" class="pill-btn btn-readall-hero" id="btnKaraokeReadAll" onclick="toggleSpeakAll()">▶️ Đọc Hết 14 Trang</button>
+        <button type="button" class="pill-btn" id="btnKaraokeVoice" style="border:1px solid #38bdf8;color:#bae6fd;" onclick="setVoiceGender((window.ktcsVoiceGender==='nu'||voiceGender==='female')?'male':'female')">👩 Giọng Nữ</button>
         <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(-0.15)">A-</button>
         <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(0.15)">A+</button>
         <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(0.75, this)">0.75x</button>
@@ -192,6 +240,8 @@
     </div>
     <div class="teleprompter-bar" id="teleprompterBox" onclick="toggleKaraokeBar()" title="Chạm để bật/tắt thanh Phụ Đề Trực Tiếp"></div>
     <div class="brand-cluster">
+      <button class="nav-btn btn-narration-hero" id="btnDockSpeak" onclick="toggleNarrationCurrent()" title="Nghe thuyết minh & chạy phụ đề karaoke trang này">🎙️ Nghe Thuyết Minh</button>
+      <button class="nav-btn" onclick="toggleKaraokeBar()" title="Bật / Tắt thanh Phụ Đề Karaoke">💬 Phụ Đề</button>
       <button class="nav-btn" onclick="flipAllCards4D()">✨ Lật Thẻ 4D</button>
       <button class="nav-btn" onclick="nextSlide()">Trang Sau ▶</button>
     </div>
@@ -490,7 +540,102 @@
     setTimeout(function() {
       try {
         if (typeof setVoiceGender === 'function') setVoiceGender('female');
-      } catch (e) {}
+        if (typeof fontScale !== 'undefined' && typeof changeFontScale === 'function' && fontScale >= 1.45) {
+          changeFontScale(-0.3);
+        }
+
+        function syncExtraNarrationUI() {
+          const lock = window.KTCSAudioLock;
+          const isSpeaking = !!(lock && lock.speaking && !lock.liveDubbing);
+          const isReadAll = !!(lock && lock.readingAll);
+          const isNu = (window.ktcsVoiceGender === 'nu' || (typeof voiceGender !== 'undefined' && voiceGender === 'female'));
+          ['btnKaraokePlay', 'btnDockSpeak', 'btnCinemaSubPlay'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.toggle('active', isSpeaking);
+            el.textContent = isSpeaking ? '⏸ Tạm Dừng Thuyết Minh' : (id === 'btnDockSpeak' ? '🎙️ Nghe Thuyết Minh' : '▶ Nghe Thuyết Minh');
+          });
+          ['btnKaraokeReadAll', 'btnCinemaSubReadAll'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = isReadAll ? '⏹ Dừng Đọc Hết' : ('▶️ Đọc Hết ' + (window.SLIDES || []).length + ' Trang');
+          });
+          ['btnKaraokeVoice', 'btnCinemaSubVoice'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = isNu ? '👩 Giọng Nữ' : '👨 Giọng Nam';
+          });
+        }
+
+        function mountCinemaSubtitleBox() {
+          const s = (window.SLIDES || [])[typeof cur !== 'undefined' ? cur : 0];
+          if (!s) return;
+          const leftCol = document.getElementById('leftVisualCol');
+          const dock = document.getElementById('ktcsSingleVideoDock');
+          if (leftCol && dock) {
+            let box = document.getElementById('ktcsCinemaSubBox');
+            if (!box) {
+              box = document.createElement('div');
+              box.id = 'ktcsCinemaSubBox';
+              box.className = 'ktcs-cinema-sub-box';
+              box.innerHTML =
+                '<div class="ktcs-cinema-sub-head">' +
+                  '<span class="ktcs-cinema-sub-badge">🎙️ PHỤ ĐỀ THUYẾT MINH • TRANG ' + String(s.slide_number || 1).padStart(2, '0') + '</span>' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                    '<button type="button" class="pill-btn btn-narration-hero" id="btnCinemaSubPlay" onclick="toggleNarrationCurrent()">▶ Nghe Thuyết Minh</button>' +
+                    '<button type="button" class="pill-btn btn-readall-hero" id="btnCinemaSubReadAll" onclick="toggleSpeakAll()">▶️ Đọc Hết ' + (window.SLIDES || []).length + ' Trang</button>' +
+                    '<button type="button" class="pill-btn" id="btnCinemaSubVoice" style="border:1px solid #38bdf8;color:#bae6fd;" onclick="setVoiceGender((window.ktcsVoiceGender===\x27nu\x27||voiceGender===\x27female\x27)?\x27male\x27:\x27female\x27)">👩 Giọng Nữ</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="ktcsCinemaSubText" class="ktcs-cinema-sub-text"></div>';
+              dock.insertAdjacentElement('afterend', box);
+            }
+            const subText = (s.dubScript || s.script || '').trim();
+            const cEl = document.getElementById('ktcsCinemaSubText');
+            if (cEl) cEl.textContent = subText;
+            const kEl = document.getElementById('karaokeLineHost');
+            if (kEl && !(window.KTCSAudioLock && window.KTCSAudioLock.speaking)) {
+              kEl.textContent = subText;
+            }
+          }
+          syncExtraNarrationUI();
+        }
+
+        if (typeof window.updateKaraokeWords === 'function') {
+          const _origK = window.updateKaraokeWords;
+          window.updateKaraokeWords = function(text, ratio) {
+            _origK.apply(this, arguments);
+            const kEl = document.getElementById('karaokeLineHost');
+            const cEl = document.getElementById('ktcsCinemaSubText');
+            if (kEl && cEl) cEl.innerHTML = kEl.innerHTML;
+          };
+        }
+        if (window.KTCSAudioLock && typeof window.KTCSAudioLock.updateUI === 'function') {
+          const _origUI = window.KTCSAudioLock.updateUI.bind(window.KTCSAudioLock);
+          window.KTCSAudioLock.updateUI = function() {
+            _origUI();
+            syncExtraNarrationUI();
+          };
+        }
+        if (typeof window.setVoiceGender === 'function') {
+          const _origVG = window.setVoiceGender;
+          window.setVoiceGender = function() {
+            const r = _origVG.apply(this, arguments);
+            setTimeout(syncExtraNarrationUI, 30);
+            return r;
+          };
+        }
+        if (typeof window.renderSlide === 'function') {
+          const _origRS = window.renderSlide;
+          window.renderSlide = function() {
+            const r = _origRS.apply(this, arguments);
+            setTimeout(mountCinemaSubtitleBox, 70);
+            return r;
+          };
+        }
+        mountCinemaSubtitleBox();
+        if (typeof toggleKaraokeBar === 'function') toggleKaraokeBar(true);
+      } catch (e) { console.warn('Subtitle enhance warn:', e); }
     }, 350);
   };
   document.body.appendChild(sc);
