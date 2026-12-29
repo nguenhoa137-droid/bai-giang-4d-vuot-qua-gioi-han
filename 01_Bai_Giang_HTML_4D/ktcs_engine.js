@@ -1745,7 +1745,7 @@
       }
       if (mediaMode === 'youtube') {
         const vidId = extractYtId(s.youtube_url);
-        if (!vidId) return `<div style="padding:24px;color:#fff;text-align:center;">Chưa có link YouTube — bấm Đổi Media để dán link mới</div>`;
+        if (!vidId) { const fb = s.customFlowImageUrl || s.image_flow_webp || s.image_flow; return `<div class="pdf-4d-stage"><img class="pdf-living-img" src="${fb}" alt="${escapeHtml(s.raw_title)}" /><div class="cinema-light-sweep"></div></div>`; }
         const thumb = `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`;
         const durMin = Math.floor((s.youtube_duration_sec || 0) / 60);
         const durSec = String((s.youtube_duration_sec || 0) % 60).padStart(2, '0');
@@ -2066,8 +2066,8 @@
                   <button type="button" class="nav-btn cycle-dot-btn" data-layer="video" onclick="setMediaMode('video')">🎬 Video</button>
                   <button type="button" class="nav-btn cycle-dot-btn" data-layer="flow_image" onclick="setMediaMode('flow_image')">🖼️ Điện ảnh</button>
                   <button type="button" class="nav-btn cycle-dot-btn" data-layer="image" onclick="setMediaMode('image')">🎨 Vẽ tay</button>
-                  <button type="button" class="nav-btn cycle-dot-btn" data-layer="youtube" onclick="setMediaMode('youtube')">▶️ YouTube</button>
-                  <button type="button" class="nav-btn dock-icon-btn" data-layer="external" onclick="setMediaMode('external')" title="Mở Link Ngoài">🔗</button>
+                  
+                  
                   <button type="button" class="nav-btn dock-icon-btn" onclick="openMediaReplaceModal()" title="Đổi Media nguồn">🔄</button>
                 </div>
                 <div class="dock-group-right">
@@ -2968,7 +2968,7 @@
   //      -> 4. Preview YouTube Tĩnh (5.5s, KHÔNG autoplay)
   //      -> Tự động Loop quay lại 1. Video
   // =========================================================================
-  const CYCLE_STEPS = ['video', 'flow_image', 'image', 'youtube'];
+  const CYCLE_STEPS = ['video', 'flow_image', 'image'];
   const CYCLE_DURATIONS = {
     video_max_ms: 65000,
     video_skip_ms: 300,
