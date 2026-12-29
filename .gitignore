@@ -1,0 +1,4 @@
+raw_photos/
+build_lecture.py
+__pycache__/
+*.pyc
